@@ -1,148 +1,170 @@
-# Focusly ¡ª ·¬ÇÑ×¨×¢¼ÆÊ±Æ÷
+ï»¿# Focusly ç•ªèŒ„ä¸“æ³¨å­¦ä¹ æ—¶é’Ÿ
 
-Focusly ÊÇÒ»¿î»ùÓÚ Vue 3 + Vite µÄ·¬ÇÑÖÓ×¨×¢Ñ§Ï°Ó¦ÓÃ£¬Ö§³ÖÑ§Ï°/ĞİÏ¢µ¹¼ÆÊ±¡¢ÈÎÎñ¹ÜÀí¡¢´ò¿¨¼ÇÂ¼ºÍÑ§Ï°Êı¾İÍ³¼Æ¡£
+Focusly æ˜¯ä¸€ä¸ªåŸºäº Vue 3 + Vite çš„ç•ªèŒ„ä¸“æ³¨å­¦ä¹ åº”ç”¨ï¼Œæ”¯æŒå­¦ä¹ /ä¼‘æ¯è®¡æ—¶ã€ä»»åŠ¡ç®¡ç†ã€å­¦ä¹ æ‰“å¡è®°å½•ä¸å­¦ä¹ æ•°æ®ç»Ÿè®¡ã€‚
 
-## ¼¼ÊõÕ»
+## æŠ€æœ¯æ ˆ
 
 - **Vue 3** (Composition API + `<script setup>`)
-- **Vite** ¹¹½¨¹¤¾ß
-- **Axios** HTTP ÇëÇó
-- **ECharts** Êı¾İ¿ÉÊÓ»¯
-- **LocalStorage** ±¾µØ´æ´¢£¨Mock API Ë«¶µµ×£©
-- **´¿ CSS** ÑùÊ½£¨CSS Variables Ö÷ÌâÇĞ»»£©
+- **Vite** å‰ç«¯æ„å»º
+- **Axios** HTTP è¯·æ±‚
+- **ECharts** æ•°æ®å¯è§†åŒ–
+- **LocalStorage** æœ¬åœ°æŒä¹…åŒ–
+- **çº¯ CSS** æ ·å¼
 
-## ÏîÄ¿½á¹¹
+## é¡¹ç›®ç»“æ„
 
 ```
 src/
-©À©¤©¤ api/                    # API ÆõÔ¼²ã
-©¦   ©À©¤©¤ timerApi.js         # ¼ÆÊ±Æ÷ API µ¼³ö
-©¦   ©¸©¤©¤ mockTimerApi.js     # Mock ÊµÏÖ£¨LocalStorage ºó¶Ë£©
-©À©¤©¤ services/               # ·şÎñ±àÅÅ²ã
-©¦   ©¸©¤©¤ timerService.js     # Èı¼¶»ØÍËÁ´£¨Mock ¡ú LS ¡ú Ä¬ÈÏ£©
-©À©¤©¤ composables/            # ×éºÏÊ½º¯Êı
-©¦   ©À©¤©¤ useCountdownTimer.js # µ¹¼ÆÊ±×´Ì¬»ú
-©¦   ©À©¤©¤ useSettings.js      # ÉèÖÃ³Ö¾Ã»¯
-©¦   ©¸©¤©¤ usePageTitle.js     # ¶¯Ì¬Ò³Ãæ±êÌâ
-©À©¤©¤ components/             # ×é¼ş
-©¦   ©À©¤©¤ PomodoroTimer.vue   # ÈİÆ÷×é¼ş
-©¦   ©À©¤©¤ CircularProgress.vue # SVG Ô²ĞÎ½ø¶ÈÌõ
-©¦   ©À©¤©¤ DurationInput.vue   # Ê±³¤ÊäÈë
-©¦   ©À©¤©¤ FinishModal.vue     # Íê³Éµ¯´°
-©¦   ©¸©¤©¤ TimerControls.vue   # ¿ØÖÆ°´Å¥
-©À©¤©¤ utils/                  # ¹¤¾ßÄ£¿é
-©¦   ©À©¤©¤ constants.js        # ³£Á¿¶¨Òå
-©¦   ©À©¤©¤ format.js           # ¸ñÊ½»¯¹¤¾ß
-©¦   ©À©¤©¤ storage.js          # ´æ´¢¹¤¾ß
-©¦   ©¸©¤©¤ normalize.js        # Êı¾İ¹æ·¶»¯
-©À©¤©¤ App.vue
-©À©¤©¤ main.js
-©¸©¤©¤ style.css
+â”œâ”€â”€ App.vue              # æ ¹ç»„ä»¶
+â”œâ”€â”€ main.js              # å…¥å£
+â”œâ”€â”€ style.css            # å…¨å±€æ ·å¼
+â”œâ”€â”€ api/                 # API å¥‘çº¦å±‚
+â”‚   â”œâ”€â”€ timerApi.js      # è®¡æ—¶å™¨ APIï¼ˆå¯¼å‡ºå®ç°ï¼‰
+â”‚   â”œâ”€â”€ mockTimerApi.js  # Mock å®ç°
+â”‚   â”œâ”€â”€ taskApi.js       # ä»»åŠ¡ APIï¼ˆå¯¼å‡ºå®ç°ï¼‰
+â”‚   â””â”€â”€ mockTaskApi.js   # Mock å®ç°
+â”œâ”€â”€ services/            # æœåŠ¡ç¼–æ’å±‚ï¼ˆä¸‰çº§å›é€€é“¾ï¼‰
+â”‚   â”œâ”€â”€ timerService.js
+â”‚   â””â”€â”€ taskService.js
+â”œâ”€â”€ composables/         # ç»„åˆå¼å‡½æ•°
+â”‚   â”œâ”€â”€ useCountdownTimer.js
+â”‚   â”œâ”€â”€ useSettings.js
+â”‚   â”œâ”€â”€ usePageTitle.js
+â”‚   â””â”€â”€ useTasks.js
+â”œâ”€â”€ components/          # Vue å•æ–‡ä»¶ç»„ä»¶
+â”‚   â”œâ”€â”€ PomodoroTimer.vue
+â”‚   â”œâ”€â”€ CircularProgress.vue
+â”‚   â”œâ”€â”€ DurationInput.vue
+â”‚   â”œâ”€â”€ FinishModal.vue
+â”‚   â”œâ”€â”€ TimerControls.vue
+â”‚   â”œâ”€â”€ TaskForm.vue
+â”‚   â”œâ”€â”€ TaskItem.vue
+â”‚   â””â”€â”€ TaskList.vue
+â””â”€â”€ utils/               # å·¥å…·å‡½æ•°
+    â”œâ”€â”€ constants.js
+    â”œâ”€â”€ format.js
+    â”œâ”€â”€ storage.js
+    â””â”€â”€ normalize.js
 ```
 
----
+## API æ¥å£è§„èŒƒ
 
-## API ½Ó¿Ú¹æ·¶
+### ç»Ÿä¸€å“åº”æ ¼å¼
 
-### Í³Ò»ÏìÓ¦¸ñÊ½
-
-ËùÓĞ½Ó¿ÚÍ³Ò»Ê¹ÓÃÒÔÏÂÏìÓ¦½á¹¹£º
+æ‰€æœ‰æ¥å£è¿”å›ä»¥ä¸‹ç»“æ„ï¼š
 
 ```json
 {
   "code": 200,
-  "msg": "²Ù×÷³É¹¦",
+  "msg": "æ“ä½œæˆåŠŸ",
   "data": {}
 }
 ```
 
-| ×Ö¶Î | ÀàĞÍ | ±ØÌî | ËµÃ÷ |
+| å­—æ®µ | ç±»å‹ | å«ä¹‰ |
+|------|------|------|
+| code | integer | çŠ¶æ€ç ï¼Œ200 è¡¨ç¤ºæˆåŠŸ |
+| msg | string | å“åº”æ¶ˆæ¯ |
+| data | any | å…·ä½“æ•°æ®ï¼Œå¯ä¸ºå¯¹è±¡ã€æ•°ç»„æˆ– null |
+
+### å“åº”æ¨¡å‹
+
+| æ¨¡å‹ | ç»“æ„ | è¯´æ˜ |
+|------|------|------|
+| TimerConfigResponse | `{ code, msg, data: TimerConfig }` | è®¡æ—¶å™¨é…ç½®å“åº” |
+| TaskResponse | `{ code, msg, data: Task }` | å•æ¡ä»»åŠ¡å“åº” |
+| TaskListResponse | `{ code, msg, data: Task[] }` | ä»»åŠ¡åˆ—è¡¨å“åº” |
+| ClockResponse | `{ code, msg, data: ClockRecord }` | æ‰“å¡è®°å½•å“åº” |
+| ClockListResponse | `{ code, msg, data: ClockRecord[] }` | æ‰“å¡åˆ—è¡¨å“åº” |
+| StatisticListResponse | `{ code, msg, data: StatisticItem[] }` | ç»Ÿè®¡åˆ—è¡¨å“åº” |
+| EmptyResponse | `{ code, msg, data: null }` | åˆ é™¤ç­‰ç©ºå“åº” |
+
+### æ•°æ®æ¨¡å‹
+
+#### TimerConfigï¼ˆè®¡æ—¶å™¨é…ç½®ï¼‰
+
+| å­—æ®µ | ç±»å‹ | å¿…å¡« | è¯´æ˜ |
 |------|------|------|------|
-| code | integer | ÊÇ | ×´Ì¬Âë£¬200 ±íÊ¾³É¹¦ |
-| msg | string | ÊÇ | ÌáÊ¾ĞÅÏ¢ |
-| data | any | ÊÇ | ¾ßÌåÒµÎñÊı¾İ£¬É¾³ı½Ó¿ÚÎª null |
+| studyDuration | integer | æ˜¯ | å­¦ä¹ æ—¶é•¿ï¼ˆåˆ†é’Ÿï¼‰ï¼Œé»˜è®¤ 25ï¼ŒèŒƒå›´ 1~180 |
+| restDuration | integer | æ˜¯ | ä¼‘æ¯æ—¶é•¿ï¼ˆåˆ†é’Ÿï¼‰ï¼Œé»˜è®¤ 5ï¼ŒèŒƒå›´ 1~60 |
 
-### ÏìÓ¦Ä£ĞÍ
+#### Taskï¼ˆå­¦ä¹ ä»»åŠ¡ï¼‰
 
-| ÏìÓ¦Ä£ĞÍ | data ÀàĞÍ | ËµÃ÷ |
-|----------|-----------|------|
-| TimerConfigResponse | TimerConfig | ¼ÆÊ±Æ÷ÅäÖÃÏìÓ¦ |
-| TaskResponse | Task | µ¥¸öÈÎÎñÏìÓ¦ |
-| TaskListResponse | Task[] | ÈÎÎñÁĞ±íÏìÓ¦ |
-| ClockResponse | ClockRecord | µ¥¸ö´ò¿¨¼ÇÂ¼ÏìÓ¦ |
-| ClockListResponse | ClockRecord[] | ´ò¿¨¼ÇÂ¼ÁĞ±íÏìÓ¦ |
-| StatisticListResponse | StatisticItem[] | Í³¼ÆÁĞ±íÏìÓ¦ |
-| EmptyResponse | null | É¾³ı²Ù×÷µÈÎŞÊı¾İÏìÓ¦ |
+| å­—æ®µ | ç±»å‹ | å¿…å¡« | è¯´æ˜ |
+|------|------|------|------|
+| id | string | æ˜¯ | å”¯ä¸€æ ‡è¯†ï¼ˆæ—¶é—´æˆ³ç”Ÿæˆï¼‰ |
+| content | string | æ˜¯ | ä»»åŠ¡å†…å®¹ï¼Œæœ€å¤§ 60 å­—ç¬¦ |
+| description | string | å¦ | ä»»åŠ¡æè¿°ï¼Œæœ€å¤§ 160 å­—ç¬¦ |
+| status | string | æ˜¯ | çŠ¶æ€ï¼š"0"(æœªå®Œæˆ) / "1"(å·²å®Œæˆ) |
+| createTime | string | æ˜¯ | åˆ›å»ºæ—¶é—´ï¼Œdate-time æ ¼å¼ |
 
-### Êı¾İÄ£ĞÍ
+#### ClockRecordï¼ˆæ‰“å¡è®°å½•ï¼‰
 
-#### TimerConfig ¡ª ¼ÆÊ±Æ÷ÅäÖÃ
+| å­—æ®µ | ç±»å‹ | å¿…å¡« | è¯´æ˜ |
+|------|------|------|------|
+| date | string | æ˜¯ | æ—¥æœŸï¼ŒYYYY-MM-DD æ ¼å¼ |
+| studyTime | integer | æ˜¯ | å­¦ä¹ æ—¶é•¿ï¼ˆåˆ†é’Ÿï¼‰ï¼Œæœ€å° 0 |
+| createTime | string | æ˜¯ | åˆ›å»ºæ—¶é—´ï¼Œdate-time æ ¼å¼ |
 
-| ×Ö¶Î | ÀàĞÍ | ±ØÌî | Ä¬ÈÏÖµ | ·¶Î§ | ËµÃ÷ |
-|------|------|------|--------|------|------|
-| studyDuration | integer | ÊÇ | 25 | 1~180 | Ñ§Ï°Ê±³¤£¨·ÖÖÓ£© |
-| restDuration | integer | ÊÇ | 5 | 1~60 | ĞİÏ¢Ê±³¤£¨·ÖÖÓ£© |
+#### StatisticItemï¼ˆç»Ÿè®¡é¡¹ï¼‰
 
-#### Task ¡ª Ñ§Ï°ÈÎÎñ
+| å­—æ®µ | ç±»å‹ | å¿…å¡« | è¯´æ˜ |
+|------|------|------|------|
+| date | string | æ˜¯ | æ—¥æœŸï¼ŒYYYY-MM-DD æ ¼å¼ |
+| studyTime | integer | æ˜¯ | å­¦ä¹ æ—¶é•¿ï¼ˆåˆ†é’Ÿï¼‰ï¼Œæœ€å° 0 |
 
-| ×Ö¶Î | ÀàĞÍ | ±ØÌî | ÏŞÖÆ | ËµÃ÷ |
-|------|------|------|------|------|
-| id | string | ÊÇ | Î¨Ò»Öµ£¨Ê±¼ä´Á£© | ÈÎÎñ ID |
-| content | string | ÊÇ | ×î´ó 60 ×Ö·û | ÈÎÎñÄÚÈİ |
-| description | string | ·ñ | ×î´ó 160 ×Ö·û | ÈÎÎñÃèÊö |
-| status | string | ÊÇ | Ã¶¾Ù "0"(Î´Íê³É) / "1"(ÒÑÍê³É) | ÈÎÎñ×´Ì¬ |
-| createTime | string | ÊÇ | date-time ¸ñÊ½ | ´´½¨Ê±¼ä |
+### æ¥å£æ¸…å•
 
-#### ClockRecord ¡ª ´ò¿¨¼ÇÂ¼
+#### è®¡æ—¶å™¨é…ç½®
 
-| ×Ö¶Î | ÀàĞÍ | ±ØÌî | ÏŞÖÆ | ËµÃ÷ |
-|------|------|------|------|------|
-| date | string | ÊÇ | YYYY-MM-DD ¸ñÊ½ | ÈÕÆÚ |
-| studyTime | integer | ÊÇ | ×îĞ¡Öµ 0 | Ñ§Ï°Ê±³¤£¨·ÖÖÓ£© |
-| createTime | string | ÊÇ | date-time ¸ñÊ½ | ´´½¨Ê±¼ä |
+| æ–¹æ³• | è·¯å¾„ | è¯·æ±‚ | å“åº” |
+|------|------|------|------|
+| GET | `/timer/config` | æ—  | TimerConfigResponse |
+| PUT | `/timer/config` | JSON Body: `{ studyDuration, restDuration }` | TimerConfigResponse |
 
-#### StatisticItem ¡ª Í³¼ÆÏî
+#### ä»»åŠ¡ç®¡ç†
 
-| ×Ö¶Î | ÀàĞÍ | ±ØÌî | ÏŞÖÆ | ËµÃ÷ |
-|------|------|------|------|------|
-| date | string | ÊÇ | YYYY-MM-DD ¸ñÊ½ | ÈÕÆÚ |
-| studyTime | integer | ÊÇ | ×îĞ¡Öµ 0 | Ñ§Ï°Ê±³¤£¨·ÖÖÓ£© |
+| æ–¹æ³• | è·¯å¾„ | è¯·æ±‚ | å“åº” |
+|------|------|------|------|
+| GET | `/task/list` | æ—  | TaskListResponse |
+| POST | `/task/add` | JSON Body: `{ id, content, description, status, createTime }` | TaskResponse |
+| PUT | `/task/update` | JSON Body: `{ id, content, description, status, createTime }` | TaskResponse |
+| DELETE | `/task/delete` | Query: `id=xxx` | EmptyResponse |
 
-### ½Ó¿ÚÇåµ¥
+#### æ‰“å¡è®°å½•
 
-#### ¼ÆÊ±Æ÷ÅäÖÃ
+| æ–¹æ³• | è·¯å¾„ | è¯·æ±‚ | å“åº” |
+|------|------|------|------|
+| GET | `/clock/list` | æ—  | ClockListResponse |
+| POST | `/clock/add` | JSON Body: `{ date, studyTime, createTime }` | ClockResponse |
 
-| ·½·¨ | Â·¾¶ | ÇëÇóÎ»ÖÃ | ÇëÇóÄ£ĞÍ | ÏìÓ¦Ä£ĞÍ | ËµÃ÷ |
-|------|------|----------|----------|----------|------|
-| GET | /timer/config | ÎŞ | ÎŞ | TimerConfigResponse | »ñÈ¡¼ÆÊ±Æ÷ÅäÖÃ |
-| PUT | /timer/config | JSON Body | TimerConfig | TimerConfigResponse | ¸üĞÂ¼ÆÊ±Æ÷ÅäÖÃ |
+#### å­¦ä¹ ç»Ÿè®¡
 
-#### ÈÎÎñ¹ÜÀí
+| æ–¹æ³• | è·¯å¾„ | è¯·æ±‚ | å“åº” |
+|------|------|------|------|
+| GET | `/stat/week` | æ—  | StatisticListResponse |
+| GET | `/stat/month` | æ—  | StatisticListResponse |
 
-| ·½·¨ | Â·¾¶ | ÇëÇóÎ»ÖÃ | ÇëÇóÄ£ĞÍ | ÏìÓ¦Ä£ĞÍ | ËµÃ÷ |
-|------|------|----------|----------|----------|------|
-| GET | /task/list | ÎŞ | ÎŞ | TaskListResponse | »ñÈ¡ÈÎÎñÁĞ±í |
-| POST | /task/add | JSON Body | Task | TaskResponse | ĞÂÔöÈÎÎñ |
-| PUT | /task/update | JSON Body | Task | TaskResponse | ¸üĞÂÈÎÎñ |
-| DELETE | /task/delete | Query ²ÎÊı(id: string) | ÎŞ | EmptyResponse | É¾³ıÈÎÎñ |
+### ç‰¹æ®Šè¯´æ˜
 
-#### ´ò¿¨¼ÇÂ¼
+- **DELETE `/task/delete`**ï¼š`id` å‚æ•°é€šè¿‡ URL Query ä¼ é€’ï¼Œä¸åœ¨ Body ä¸­
+- **ä¸€é”®æ¸…ç©ºä»»åŠ¡**ï¼šå‰ç«¯é€ä¸ªè°ƒç”¨ DELETE æ¥å£å®ç°ï¼Œæ— ç‹¬ç«‹åç«¯æ¥å£
+- **å‘¨ç»Ÿè®¡**ï¼šè¿”å› 7 æ¡è¿ç»­æ—¥æœŸï¼Œæ— å­¦ä¹ è®°å½•çš„æ—¥æœŸ studyTime ä¸º 0
+- **æœˆç»Ÿè®¡**ï¼šè¿”å› 30 æ¡è¿ç»­æ—¥æœŸï¼Œæ— å­¦ä¹ è®°å½•çš„æ—¥æœŸ studyTime ä¸º 0
 
-| ·½·¨ | Â·¾¶ | ÇëÇóÎ»ÖÃ | ÇëÇóÄ£ĞÍ | ÏìÓ¦Ä£ĞÍ | ËµÃ÷ |
-|------|------|----------|----------|----------|------|
-| GET | /clock/list | ÎŞ | ÎŞ | ClockListResponse | »ñÈ¡´ò¿¨¼ÇÂ¼ÁĞ±í |
-| POST | /clock/add | JSON Body | ClockRecord | ClockResponse | ĞÂÔö´ò¿¨¼ÇÂ¼ |
+## è¿­ä»£è¿›åº¦
 
-#### Ñ§Ï°Í³¼Æ
-
-| ·½·¨ | Â·¾¶ | ÇëÇóÎ»ÖÃ | ÇëÇóÄ£ĞÍ | ÏìÓ¦Ä£ĞÍ | ËµÃ÷ |
-|------|------|----------|----------|----------|------|
-| GET | /stat/week | ÎŞ | ÎŞ | StatisticListResponse | »ñÈ¡ÖÜÍ³¼Æ£¨7Ìì£© |
-| GET | /stat/month | ÎŞ | ÎŞ | StatisticListResponse | »ñÈ¡ÔÂÍ³¼Æ£¨30Ìì£© |
-
-### ÌØÊâËµÃ÷
-
-1. **É¾³ı½Ó¿Ú**£º`DELETE /task/delete` µÄ `id` ²ÎÊıÍ¨¹ı Query ²ÎÊı´«µİ£¬²»ÔÚ Body ÖĞ
-2. **Ò»¼üÇå¿ÕÈÎÎñ**£ºÇ°¶ËÖğ¸öµ÷ÓÃ `DELETE /task/delete` ½Ó¿Ú£¬Ã»ÓĞµ¥¶ÀµÄºó¶ËÅúÁ¿É¾³ı½Ó¿Ú
-3. **ÖÜÍ³¼Æ**£º·µ»Ø 7 ÌõÁ¬ĞøÈÕÆÚ£¬ÎŞÑ§Ï°¼ÇÂ¼µÄÈÕÆÚ `studyTime` Îª 0
-4. **ÔÂÍ³¼Æ**£º·µ»Ø 30 ÌõÁ¬ĞøÈÕÆÚ£¬ÎŞÑ§Ï°¼ÇÂ¼µÄÈÕÆÚ `studyTime` Îª 0
+- [x] è¿­ä»£ 1ï¼šç•ªèŒ„ä¸“æ³¨è®¡æ—¶å™¨
+  - å€’è®¡æ—¶ï¼ˆMM:SS æ ¼å¼ï¼‰
+  - åœ†å½¢è¿›åº¦æ¡ï¼ˆçº¢è‰²å­¦ä¹ /ç»¿è‰²ä¼‘æ¯ï¼‰
+  - å¼€å§‹/æš‚åœ/é‡ç½®æ§åˆ¶
+  - å®Œæˆå¼¹çª—æé†’
+  - è‡ªå®šä¹‰æ—¶é•¿è¾“å…¥
+  - é¡µé¢æ ‡é¢˜åŠ¨æ€æ˜¾ç¤ºå€’è®¡æ—¶
+  - Mock API + LocalStorage åŒå…œåº•
+- [x] è¿­ä»£ 2ï¼šå­¦ä¹ ä»»åŠ¡æ¸…å•
+  - ä»»åŠ¡æ–°å¢/ç¼–è¾‘/åˆ é™¤
+  - çŠ¶æ€åˆ‡æ¢ï¼ˆæœªå®Œæˆ/å·²å®Œæˆï¼‰
+  - å“åº”å¼åˆ—è¡¨å¸ƒå±€
+  - ä¸€é”®æ¸…ç©º
+  - Mock API + LocalStorage åŒå…œåº•

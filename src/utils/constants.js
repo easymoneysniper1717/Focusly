@@ -20,6 +20,7 @@ export const DEFAULT_SETTINGS = {
 export const STORAGE_KEYS = {
   settings: 'focusly:timer:settings',
   mockThrow: 'focusly:mock:throw', // mock 故障开关，用于验证回退链
+  tasks: 'focusly:tasks',
 }
 
 // 时长上下限（分钟）：仅允许正整数，超范围钳制到边界
@@ -40,3 +41,19 @@ export const PHASE_LABEL = {
 
 // tick 间隔（毫秒）：250ms 让圆环平滑
 export const TICK_INTERVAL_MS = 250
+
+// 任务相关常量
+export const TASK_STATUS = {
+  PENDING: '0',
+  DONE: '1'
+}
+
+export const TASK_STATUS_LABEL = {
+  '0': '未完成',
+  '1': '已完成'
+}
+
+export const TASK_LIMITS = {
+  contentMax: 60,
+  descriptionMax: 160
+}

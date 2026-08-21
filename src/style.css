@@ -10,7 +10,6 @@
   --shadow:
     rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
-  /* 阶段色：学习红 / 休息绿 */
   --phase-work: #e5484d;
   --phase-break: #30a46c;
 
@@ -46,7 +45,6 @@
     --shadow:
       rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
 
-    /* 暗色阶段色：提亮以保证对比度 */
     --phase-work: #ff6b6b;
     --phase-break: #51cf66;
   }
@@ -54,7 +52,6 @@
 
 body {
   margin: 0;
-  /* 顶部一抹很淡的品牌色氛围，给页面一点纵深 */
   background:
     radial-gradient(90% 50% at 50% 0%, var(--accent-bg), transparent 60%),
     var(--bg);
@@ -105,16 +102,28 @@ code {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  place-items: center;
-  place-content: center;
+  align-items: center;
   box-sizing: border-box;
   padding: 24px;
   text-align: center;
 }
 
-/* 番茄钟容器：纵向居中堆叠。
-   --phase-current 由 PomodoroTimer 内联 :style 按 phase 设置，
-   级联给 TimerControls 主按钮 / phase-tag；叶子组件各自内联覆盖同值 */
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  width: 100%;
+  max-width: 560px;
+}
+
+.app-divider {
+  width: 100%;
+  max-width: 300px;
+  height: 1px;
+  background: var(--border);
+}
+
 .pomodoro {
   display: flex;
   flex-direction: column;
@@ -122,10 +131,12 @@ code {
   gap: 24px;
 }
 
-/* 移动端收紧间距 */
 @media (max-width: 480px) {
   #app {
     padding: 16px;
+  }
+  .app-layout {
+    gap: 24px;
   }
   .pomodoro {
     gap: 16px;
