@@ -70,3 +70,21 @@ export function normalizeClockList(raw) {
   if (!Array.isArray(raw)) return []
   return raw.map(normalizeClockRecord).filter((r) => r.date !== '')
 }
+
+// —— 统计数据规范化 ——
+
+// 规范化统计项（StatisticItem: { date, studyTime }）
+export function normalizeStatItem(raw) {
+  const src = raw && typeof raw === 'object' ? raw : {}
+  const studyTime = Math.max(0, Math.floor(Number(src.studyTime) || 0))
+  return {
+    date: typeof src.date === 'string' ? src.date : '',
+    studyTime,
+  }
+}
+
+// 规范化统计列表（过滤掉无日期的项）
+export function normalizeStatList(raw) {
+  if (!Array.isArray(raw)) return []
+  return raw.map(normalizeStatItem).filter((r) => r.date !== '')
+}

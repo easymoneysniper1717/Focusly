@@ -1,10 +1,11 @@
 ﻿<script setup>
-// 入口：渲染番茄专注计时器 + 任务清单 + 每日打卡
+// 入口：渲染番茄专注计时器 + 任务清单 + 每日打卡 + 统计图表
 import { onMounted } from 'vue'
 import PomodoroTimer from './components/PomodoroTimer.vue'
 import TaskList from './components/TaskList.vue'
 import ClockCard from './components/ClockCard.vue'
 import ClockList from './components/ClockList.vue'
+import StatChart from './components/StatChart.vue'
 import { useClock } from './composables/useClock.js'
 
 const {
@@ -48,5 +49,7 @@ function onSessionCompleted(durationSec) {
       :today="today"
       :loading="clockLoading"
     />
+    <div class="app-divider"></div>
+    <StatChart />
   </div>
 </template>
