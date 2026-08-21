@@ -58,6 +58,8 @@ import { usePageTitle, BASE_TITLE } from '../composables/usePageTitle.js'
 import { formatMMSS } from '../utils/format.js'
 import { PHASE, PHASE_LABEL } from '../utils/constants.js'
 
+const emit = defineEmits(['session-completed'])
+
 // 设置（分钟）+ 倒计时状态机
 const { workMin, breakMin, loaded, setWorkMin, setBreakMin, load } =
   useSettings()
@@ -110,6 +112,10 @@ usePageTitle(
 
 // 弹窗确认 → 进入下一阶段（switchPhase 内部 reset，清 isFinished）
 function onFinishConfirm() {
+  // 专注阶段完成 → 发出 session-completed 事件，携带工作时长
+  if (phase.value === PHASE.WORK) {
+    emit('session-completed', workMin.value * 60)
+  }
   switchPhase()
 }
 // 关闭弹窗（点遮罩）→ 仅 reset，留在当前阶段

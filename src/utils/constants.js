@@ -21,6 +21,8 @@ export const STORAGE_KEYS = {
   settings: 'focusly:timer:settings',
   mockThrow: 'focusly:mock:throw', // mock 故障开关，用于验证回退链
   tasks: 'focusly:tasks',
+  clock: 'focusly:clock:records', // 打卡记录
+  sessions: 'focusly:timer:sessions', // 已完成的专注时段
 }
 
 // 时长上下限（分钟）：仅允许正整数，超范围钳制到边界

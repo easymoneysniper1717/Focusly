@@ -53,3 +53,20 @@ export function normalizeTaskList(raw) {
   if (!Array.isArray(raw)) return []
   return raw.map(normalizeTask)
 }
+
+// —— 打卡数据规范化 ——
+
+export function normalizeClockRecord(raw) {
+  const src = raw && typeof raw === 'object' ? raw : {}
+  const studyTime = Math.max(0, Math.floor(Number(src.studyTime) || 0))
+  return {
+    date: typeof src.date === 'string' ? src.date : '',
+    studyTime,
+    createTime: typeof src.createTime === 'string' ? src.createTime : '',
+  }
+}
+
+export function normalizeClockList(raw) {
+  if (!Array.isArray(raw)) return []
+  return raw.map(normalizeClockRecord).filter((r) => r.date !== '')
+}

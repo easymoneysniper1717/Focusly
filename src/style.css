@@ -2,6 +2,7 @@
   --text: #6b6375;
   --text-h: #08060d;
   --bg: #fff;
+  --bg-elevated: #fafafb;
   --border: #e5e4e7;
   --code-bg: #f4f3ec;
   --accent: #aa3bff;
@@ -42,6 +43,7 @@
     --accent: #c084fc;
     --accent-bg: rgba(192, 132, 252, 0.15);
     --accent-border: rgba(192, 132, 252, 0.5);
+    --bg-elevated: #1f2028;
     --shadow:
       rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
 
@@ -140,5 +142,23 @@ code {
   }
   .pomodoro {
     gap: 16px;
+  }
+}
+
+/* 打卡模块响应式 */
+@media (max-width: 480px) {
+  .clock-card,
+  .clock-list-section {
+    max-width: 100%;
+  }
+  .clock-body {
+    padding: 16px;
+  }
+  .study-value {
+    font-size: 2rem;
+  }
+  .clock-record {
+    padding: 10px 12px;
+    gap: 10px;
   }
 }
