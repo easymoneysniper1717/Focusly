@@ -1,0 +1,214 @@
+﻿﻿﻿﻿:root {
+  --text: #6b6375;
+  --text-h: #08060d;
+  --bg: #fff;
+  --bg-elevated: #fafafb;
+  --border: #e5e4e7;
+  --code-bg: #f4f3ec;
+  --accent: #aa3bff;
+  --accent-bg: rgba(170, 59, 255, 0.1);
+  --accent-border: rgba(170, 59, 255, 0.5);
+  --shadow:
+    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+
+  --phase-work: #e5484d;
+  --phase-break: #30a46c;
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #9ca3af;
+    --text-h: #f3f4f6;
+    --bg: #16171d;
+    --border: #2e303a;
+    --code-bg: #1f2028;
+    --accent: #c084fc;
+    --accent-bg: rgba(192, 132, 252, 0.15);
+    --accent-border: rgba(192, 132, 252, 0.5);
+    --bg-elevated: #1f2028;
+    --shadow:
+      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+
+    --phase-work: #ff6b6b;
+    --phase-break: #51cf66;
+  }
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(90% 50% at 50% 0%, var(--accent-bg), transparent 60%),
+    var(--bg);
+}
+
+h1,
+h2 {
+  font-family: var(--heading);
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+h1 {
+  font-size: 56px;
+  letter-spacing: -1.68px;
+  margin: 32px 0;
+  @media (max-width: 1024px) {
+    font-size: 36px;
+    margin: 20px 0;
+  }
+}
+h2 {
+  font-size: 24px;
+  line-height: 118%;
+  letter-spacing: -0.24px;
+  margin: 0 0 8px;
+  @media (max-width: 1024px) {
+    font-size: 20px;
+  }
+}
+p {
+  margin: 0;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 135%;
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: var(--text-h);
+  background: var(--code-bg);
+}
+
+/* Prevent horizontal scroll on all screen sizes */
+body {
+  overflow-x: hidden;
+}
+
+/* Touch-friendly buttons globally */
+button {
+  box-sizing: border-box;
+}
+
+#app {
+  max-width: 100%;
+  min-height: 100svh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 24px;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  width: 100%;
+  max-width: 560px;
+}
+
+.app-divider {
+  width: 100%;
+  max-width: 300px;
+  height: 1px;
+  background: var(--border);
+}
+
+.pomodoro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+/* ============ Breakpoint: Tablet (768px - 1024px) ============ */
+@media (max-width: 1024px) {
+  #app {
+    padding: 20px;
+  }
+  .app-layout {
+    gap: 28px;
+  }
+}
+
+/* ============ Breakpoint: Mobile (< 768px) ============ */
+@media (max-width: 768px) {
+  #app {
+    padding: 16px;
+  }
+  .app-layout {
+    gap: 20px;
+    max-width: 100%;
+  }
+  .app-divider {
+    max-width: 100%;
+  }
+  .pomodoro {
+    gap: 16px;
+  }
+  /* Touch-friendly: all buttons at least 44px tall */
+  button {
+    min-height: 44px;
+  }
+  /* Cards: full width, no overflow */
+  .clock-card,
+  .clock-list-section {
+    max-width: 100%;
+  }
+  .clock-body {
+    padding: 16px;
+  }
+  .study-value {
+    font-size: 2rem;
+  }
+  .clock-record {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+}
+
+/* ============ Breakpoint: Small phones (< 480px) ============ */
+@media (max-width: 480px) {
+  #app {
+    padding: 12px;
+  }
+  .app-layout {
+    gap: 16px;
+  }
+  .pomodoro {
+    gap: 12px;
+  }
+  .clock-body {
+    padding: 12px;
+  }
+  .study-value {
+    font-size: 1.75rem;
+  }
+  .clock-record {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+}
